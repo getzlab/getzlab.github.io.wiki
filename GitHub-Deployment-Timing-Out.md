@@ -30,6 +30,12 @@ Today I added two new publications to the Getz Lab web site. Merging the changes
 `Canceling Pages deployment...`
 `Canceled deployment with ID 9e19ac592d975dfab65c0128a5114882f6aee113`
 
-There is a 10 minute upper limit on the deployment of a github pages website's artifacts to the backend.  I wasn't able to determine the specific reason for the failure - we are well below the 1G limit on the total size of our site artifacts.  However, I was able to fix the problem employing a variation of the solution spelled out in [https://github.com/orgs/community/discussions/49948](https://github.com/orgs/community/discussions/49948).  In particular, from Settings, going to Code Automation > Pages, I first set the Branch from which the GitHub Pages site is built to None.  I then confirmed that the site was not longer available (could go to the main page, but got 404s anything beyond that).  Then, I reset to the building branch to master.  That triggered a rebuild and deployment of the site, and the problem went away!
+There is a 10 minute upper limit on the deployment of a github pages website's artifacts to the backend.  I wasn't able to determine the specific reason for the failure - we are well below the 1G limit on the total size of our site artifacts.  However, I was able to fix the problem employing a variation of the solution spelled out in [https://github.com/orgs/community/discussions/49948](https://github.com/orgs/community/discussions/49948).  
+
+Here is what I did to fix the problem:
+
+* From Settings, go to Code Automation > Pages
+* Reset the Branch from which the GitHub Pages site is built from master to None and confirm that the site is no longer available (I could go to the main page, but got 404s anything beyond that).  
+* Reset to the building branch back to master.  This triggers a rebuild and deployment of the site, and the problem went away!
 
 
